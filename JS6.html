@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+</head>
+<body>
+
+<form>
+<input type="email" id="email"> <p id="emailtext"></p></br>
+<input type="password" id="password"> <p id="pwdtext"></p></br>
+
+</form>
+
+
+
+ <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+ <script>
+    $(document).ready(function(){
+    // jab mai pwd kuch bhi type likhungi password ki value ko get karenge and will compare that value =pattern (regex) if it is true password k niche msg-validated... if false not validated
+         $("#password").keyup(function(){
+          let pwddata=$("#password").val();
+
+          console.log(pwddata)
+          let pwdregex= /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
+         
+          if(pwdregex.test(pwddata)){
+            $("#pwdtext").html("<font color='green'>validated</font>")
+           
+            }
+            else{
+      $("#pwdtext").html("<font color='red'>in valid</font>")
+  }
+
+         })
+         $("#email").keyup(function(){
+          let emaildata=$("#email").val();
+
+          console.log(emaildata)
+          let emailregex= /^((?!\.)[\w-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/gim;
+
+         
+          if(emailregex.test(emaildata)){
+            $("#emailtext").html("<font color='green'>validated</font>")
+           
+            }
+            else{
+      $("#emailtext").html("<font color='red'>in valid</font>")
+  }
+
+         })
+         })
+
+
+ </script>
+</body>
+</html>

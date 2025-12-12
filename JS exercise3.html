@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+       <form id="passwordGeneratorForm">
+    <h2>Random Password Generator</h2>
+
+    <label for="lengthInput"> enter number</label><br>
+    <input type="number" id="lengthInput" value="12" min="1" max="50"><br><br>
+
+    <button type="button" id="generateButton">Generate</button><br><br>
+
+    <label>Generated </label><br>
+    <input type="text" id="outputPassword" readonly placeholder="Click 'Generate Password'"><br>
+</form>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>$(document).ready(function() {
+
+    // Define the full set of characters we want in the password
+    const characterSet =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+        "abcdefghijklmnopqrstuvwxyz" +
+        "0123456789" +
+        "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+
+    // Attach a click handler to the button
+    $('#generateButton').on('click', function() {
+        // 1. Get the desired length from the input field
+        // Use parseInt() to ensure the value is treated as a number
+        const passwordLength = parseInt($('#lengthInput').val());
+
+        // Basic validation: ensure the length is a positive number
+        if (isNaN(passwordLength) || passwordLength <= 0) {
+            $('#outputPassword').val("Invalid length.");
+            return;
+        }
+
+        let generatedPassword = "";
+        const setLength = characterSet.length;
+
+        // 2. Loop for the required number of characters
+        for (let i = 0; i < passwordLength; i++) {
+            // Generate a random index number within the bounds of our characterSet
+            const randomIndex = Math.floor(Math.random() * setLength);
+
+            // Append the character at that random index to the password string
+            generatedPassword += characterSet.charAt(randomIndex);
+        }
+
+        // 3. Display the final password in the output field
+        $('#outputPassword').val(generatedPassword);
+    });
+});
+</script>
+
+
+</body>
+</html>

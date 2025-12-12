@@ -1,0 +1,49 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Match</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        .error {
+            border: 2px solid red;
+        }
+        .success {
+            border: 2px solid green;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <input type="password" id="password" placeholder="Enter Password"><br><br>
+        <input type="password" id="password2" placeholder="Confirm Password"><br><br>
+
+        <button id="reg" disabled>Register</button>
+    </form>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#password2").keyup(function () {
+
+                let p1 = $("#password").val();
+                let p2 = $("#password2").val();
+
+                if (p1 === p2 && p1 !== "") {
+                    $("#password2").removeClass("error").addClass("success");
+                    $("#reg").attr("disabled", false);
+                } else {
+                    $("#password2").removeClass("success").addClass("error");
+                    $("#reg").attr("disabled", true);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

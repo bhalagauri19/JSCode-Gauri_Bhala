@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+      <form id="passwordForm">
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="confirm_password">Confirm Password:</label><br>
+    <input type="password" id="confirm_password" name="confirm_password"><br><br>
+
+    <div id="password_match_status"></div>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+
+            $(document).ready(function() {
+    const passwordField = $('#password');
+    const confirmPasswordField = $('#confirm_password');
+    const statusDiv = $('#password_match_status');
+
+    
+    function checkPasswordMatch() {
+        const password = passwordField.val();
+        const confirmPassword = confirmPasswordField.val();
+
+
+        if (password.length > 0 && confirmPassword.length > 0) {
+            if (password === confirmPassword) {
+            
+                statusDiv.text("Passwords Match");
+                statusDiv.css('color', 'green'); 
+            } else {
+                
+                statusDiv.text(" Passwords Do Not Match");
+                statusDiv.css('color', 'red'); 
+            }
+        } else {
+            statusDiv.text("");
+        }
+    }
+
+    passwordField.on('keyup', checkPasswordMatch);
+    confirmPasswordField.on('keyup', checkPasswordMatch);
+});
+
+</script>
+
+</body>
+</html>

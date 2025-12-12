@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* Optional CSS for better visibility */
+        #myImage {
+            width: 300px;
+            height: auto;
+            border: 2px solid #333;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- <p>Q jab button hide pe click kru toh muje img ko hide kena hai do button hai hide and shoe show pe click kru toh sho ho picture </p> -->
+
+    <h1>Image Visibility Control</h1>
+
+    <button id="hideButton">Hide</button>
+    <button id="showButton">Show</button>
+
+    <img id="myImage" src="C:\Users\user\Desktop\Workshop\dog.jpg" alt="A sample picture">
+
+    <script>
+        // Get references to the elements we need
+        const hideBtn = document.getElementById('hideButton');
+        const showBtn = document.getElementById('showButton');
+        const image = document.getElementById('myImage');
+
+        // Function to hide the image
+        function hideImage() {
+            // Set the CSS display property to 'none' to hide the element
+            image.style.display = 'none';
+            console.log("Image hidden.");   // console log use hota display krne 
+        }
+
+        // Function to show the image
+        function showImage() {
+            // Set the CSS display property to 'block' to show the element
+            // 'block' is suitable for most images, or use 'initial'
+            image.style.display = 'block';
+            console.log("Image shown.");
+        }
+
+        // Add event listeners to the buttons
+        // When 'hideButton' is clicked, call the hideImage function
+        hideBtn.addEventListener('click', hideImage);
+
+        // When 'showButton' is clicked, call the showImage function
+        showBtn.addEventListener('click', showImage);
+    </script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random CAPTCHA</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            padding: 20px;
+        }
+        #captchaBox {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #f0f0f0;
+            font-size: 22px;
+            letter-spacing: 3px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        #userInput {
+            padding: 8px;
+            font-size: 18px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        #userInput.error {
+            border-color: red;
+        }
+        #userInput.success {
+            border-color: green;
+        }
+        #msg {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>Random Captcha</h2>
+
+             <!-- CAPTCHA Display -->
+    <div id="captchaBox"></div>
+    <button id="refreshBtn">🔄</button>
+    <br><br>
+
+    <input type="text" id="userInput" placeholder="Enter CAPTCHA">
+
+    <button id="checkBtn">Check</button>
+
+    <div id="msg"></div>
+
+    <script>
+    
+        function generateCaptcha() {
+            let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let captcha = "";
+            for (let i = 0; i < 5; i++) {
+                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            $("#captchaBox").text(captcha);
+        }
+
+        
+        generateCaptcha();
+
+    
+        $("#refreshBtn").click(function () {
+            generateCaptcha();
+            $("#userInput").val("").removeClass("error success");
+            $("#msg").text("");
+        });
+
+        
+        $("#checkBtn").click(function () {
+            let original = $("#captchaBox").text();
+            let entered = $("#userInput").val();
+
+            if (entered === original) {
+                $("#userInput").removeClass("error").addClass("success");
+                $("#msg").css("color", "green").text("✔ Correct CAPTCHA!");
+            } else {
+                $("#userInput").removeClass("success").addClass("error");
+                $("#msg").css("color", "red").text("✖ Wrong CAPTCHA. Try again!");
+            }
+        });
+    </script>
+
+</body>
+</html>
